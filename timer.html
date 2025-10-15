@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+      name="description"
+      content="시 분 초 타이머"
+    />
+    <title>Timer</title>    
+
+    <link rel="stylesheet" href="./reset.css" />
+    <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+    <!-- 로고 -->
+    <header>
+        <img src="./logo.svg" alt="로고">
+    </header>
+    
+    <!-- 메인 -->
+    <main>
+        <h1>TIMER</h1>
+        <hr>
+        <section>
+            <div id="hour">
+                <h2>HRS</h2>
+                <label for="inpHour"></label>
+                <input type="text" id="inpHour" value="00">
+            </div>
+            <div id="min">
+                <h2>MIN</h2>
+                <label for="inpMin"></label>
+                <input type="text" id="inpMin" value="00">
+            </div>
+            <div id="sec">
+                <h2>SEC</h2>
+                <label for="inpSec"></label>
+                <input type="text" id="inpSec" value="00">
+            </div>
+        </section>
+        <button id="btnStartPause">START</button>
+        <button id="btnReset">RESET</button>
+    </main>
+    <footer>
+        <p>&copy;WENIV Corp.</p>
+    </footer>
+
+    <script>
+        const $inpHour = document.getElementById("inpHour");
+        const $inpMin = document.getElementById("inpMin");
+        const $inpSec = document.getElementById("inpSec");
+
+        const $btnStartPause = document.getElementById("btnStartPause");
+        const $btnReset = document.getElementById("btnReset");
+
+        let timer;
+        let timerState = false;
+        let startTime;
+        let setHour;
+        let setMin;
+        let setSec;
+
+        $btnStartPause.addEventListener("click",clickStartPause);
+        $btnReset.addEventListener("click",clickReset);
+        $inpHour.addEventListener("input",(event) => {validateTime(event)});
+        $inpMin.addEventListener("input",(event) => {validateTime(event, 60)});
+        $inpSec.addEventListener("input",(event) => {validateTime(event, 60)});
+        $inpSec.addEventListener("keydown",(event) => {deleteTime(event)});
+
+        function clickStartPause(){            
+            timerState = !timerState;
+
+            if(!timerState){
+                clearInterval(timer);
+                $btnStartPause.textContent = "START";
+                return;
+            }
+
+            startTime = Date.now();
+            setHour = Number($inpHour.value);
+            setMin = Number($inpMin.value);
+            setSec = Number($inpSec.value);
+
+            $btnStartPause.textContent = "PAUSE";
+            timer = setInterval(runTimer,1000)
+        }
+
+        function clickReset(){
+            $inpHour.value = "00";
+            $inpMin.value = "00";
+            $inpSec.value = "00";
+                  
+            if(timerState){
+                timerState = !timerState;
+                clearInterval(timer);
+                $btnStartPause.textContent = "START";
+                return;
+            }
+        }
+
+        function validateTime(e, num=100){
+            let newValue = e.target.value.replace(/[^0-9]/g, '');
+            if(Number(newValue)>=num) {
+                newValue = num - 1
+                e.target.value = newValue;
+                return;
+            };
+            e.target.value = newValue.slice(-2);
+        }
+
+        function deleteTime(e){
+            // delete, back space 키 입력 시 포커스 숫자 지우고, 0넣는 처리
+        }
+
+        function runTimer(){            
+            let progressSec = Math.floor((Date.now() - startTime)/1000);
+
+            let runSec = setHour*3600 + setMin*60 + setSec;
+
+            if(runSec === progressSec) {
+                clearInterval(timer);
+                return;
+            }
+
+            let remainSec = runSec - progressSec;
+            
+            $inpSec.value = remainSec % 60;
+            $inpMin.value = Math.floor(remainSec/60);
+            $inpHour.value = Math.floor(remainSec/3600);
+        }
+    </script>
+</body>
+</html>

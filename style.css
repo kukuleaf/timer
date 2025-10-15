@@ -1,0 +1,36 @@
+@font-face {
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/Pretendard-Regular.woff') format('woff');
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Pretendard';
+    src: url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/Pretendard-Bold.woff') format('woff');
+    font-weight: 700;
+    font-display: swap;
+}
+
+body {    
+    font-family: "Pretendard";
+    background: linear-gradient(#F0F4FF,#A5B6EE);
+    background-repeat: no-repeat;
+    text-align: center;
+}
+
+header {
+    width: 40%;
+    margin: 10px auto;
+}
+
+main {
+    width: 40%;
+    margin: 40px auto 40px auto;
+}
+
+footer {
+    width: 40%;
+    margin: 10px auto;
+}
+
